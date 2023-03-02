@@ -238,7 +238,9 @@ We are talking about `pushing` a View when we navigate from one View to another 
 
 To push the `PizzaView` from the `CroissantView` all you have to do is use the `push(_:)` function on the `router`.
 
-`router.push(.pizza)`
+```
+router.push(.pizza)
+```
 
 Your `CroissantView` will look like this:
 
