@@ -153,3 +153,50 @@ Finally we add in our `View`s for the `case`s created. We use an `EmptyView()` f
         }
     }
 ``` 
+
+This is how your `NavigationRouterSetup` file should look like right now:
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+enum Destionation: RouterDestination {
+    case defaultView
+    
+    case croissant
+    case pizza
+    case fruit(dependency: String)
+    
+    var modalValue: ModalValue {
+        switch self {
+        case .defaultView: return ModalValue(index: -1)
+        case .croissant: return ModalValue(index: 0)
+        case .pizza: return ModalValue(index: 1)
+        case .fruit(let dependency): return ModalValue(index: 2, dependency: dependency)
+        }
+    }
+    
+    init?(modalValue: ModalValue) {
+        switch modalValue.index {
+        case 0: self = .croissant
+        case 1: self = .pizza
+        case 2: self = .fruit(dependency: modalValue.dependency as? String ?? "")
+        default: self = .defaultView
+        }
+    }
+    
+    var body: some View {
+        switch self {
+        case .defaultView:
+            EmptyView()
+            
+        case .croissant:
+            CroissantView()
+        case .pizza:
+            PizzaView()
+        case .fruit(let title):
+            FruitView(title: title)
+        }
+    }
+}
+```
