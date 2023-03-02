@@ -219,3 +219,41 @@ struct ContentView: View {
     }
 }
 ```
+
+### How to access the `Router`
+
+From now on you can access the `Router` as an `@EnvironmentObject` in any of your `View`s.
+
+`@EnvironmentObject private var router: Router<Destination>`
+
+Note that we provide the `Destination` that we created earlier for the `RouterDestination` of the `Router`.
+
+## Navigate all the things
+
+Now it's time to learn about the amazing `NavigationRouter API`.
+
+### Push a `View`
+
+We are talking about `pushing` a View when we navigate from one View to another in a `stack` like manner.
+
+To push the `PizzaView` from the `CroissantView` all you have to do is use the `push(_:)` function on the `router`.
+
+`router.push(.pizza)`
+
+Your `CroissantView` will look like this:
+
+```
+struct CroissantView: View {
+    
+    @EnvironmentObject private var router: Router<Destination>
+    
+    var body: some View {
+        List {
+            Button("Push 🍕") {
+                router.push(.pizza)
+            }
+        }
+        .navigationTitle("🥐")
+    }
+}
+```
