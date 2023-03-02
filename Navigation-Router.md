@@ -201,7 +201,7 @@ enum Destination: RouterDestination {
 }
 ```
 
-## Create a `RouterStack` for your `<Destination>` with a `root` that you choose.
+### Create a `RouterStack` for your `<Destination>` with a `root` that you choose
 
 The easiest way to spin off a Navigation Router is to create a `RouterStack(root:)`.
 
