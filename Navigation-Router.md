@@ -79,6 +79,8 @@ struct FruitView: View {
 }
 ```
 
+Note that we added the `title` as a `String` dependency to the `FruitView`.
+
 ### Create a NavigationRouterSetup file
 
 With NavigationRouter you create your Destinations as enums and then navigate to them in a type-safe manner. Create an enum that adheres to the `RouterDestination` protocol.
@@ -89,7 +91,7 @@ enum Destination: RouterDestination {
 }
 ```
 
-Next add in a `defaultView` and all your other view destinations as `case`s.
+Next add in a `defaultView` and all your other view destinations as `case`s. We need the `defaultView` later on for modal navigation setup.
 
 ```
 enum Destionation: RouterDestination {
@@ -100,3 +102,54 @@ enum Destionation: RouterDestination {
     case fruit(dependency: String)
 }
 ```
+
+Note that any destination can have only one `dependency` of any type. In our example the `fruit` has a `String` dependency.
+
+Next add the `var modalValue: ModalValue` protocol requirement. 
+We give the `defaultView` a `ModalValue index` of `-1` and afterwards we just use a unique `Int`. Feel free to just simply count up from `0`.
+In order to handle dependency injection we use the `ModalValue(index:, dependency:)` initialiser.
+
+```
+    var modalValue: ModalValue {
+        switch self {
+        case .defaultView: return ModalValue(index: -1)
+        case .croissant: return ModalValue(index: 0)
+        case .pizza: return ModalValue(index: 1)
+        case .fruit(let dependency): return ModalValue(index: 2, dependency: dependency)
+        }
+    }
+```
+
+Next we can create the `init?(modalValue: ModalValue)`. Add this below your `modalValue` property.
+
+```
+    init?(modalValue: ModalValue) {
+        switch modalValue.index {
+        case 0: self = .croissant
+        case 1: self = .pizza
+        case 2: self = .fruit(dependency: modalValue.dependency as? String ?? "")
+        default: self = .defaultView
+        }
+    }
+```
+Notes:
+* we need to unwrap the type of the dependency
+* for the `default` case we use `defaultView`
+
+Finally we add in our `View`s for the `case`s created. We use an `EmptyView()` for the `defaultView`. We also pass along the dependency to the `View`.
+
+```
+    var body: some View {
+        switch self {
+        case .defaultView:
+            EmptyView()
+            
+        case .croissant:
+            CroissantView()
+        case .pizza:
+            PizzaView()
+        case .fruit(let title):
+            FruitView(title: title)
+        }
+    }
+``` 
