@@ -1,6 +1,7 @@
 # Stop wrestling SwiftUI Navigation
 With this library you can finally have a SwiftUI Navigation as EASY as it should have been in the first place.
 
+## Features
 Here's a list of features Navigation Router has to offer:
 * Simple and unified API
 * Supports iOS, macOS, tvOS and watchOS
@@ -25,3 +26,77 @@ Here's a list of features Navigation Router has to offer:
 * Built in Swift 5.7 and SwiftUI 4
 * [Example Xcode Project](https://github.com/rebeloper/kindaSwiftUIDemo-NavigationRouter)
 * 100% Documented
+
+## Getting started
+First you want to do some setup so you can use the Navigation API effortlessly later on.
+
+# Create destination Views
+
+First we want to create Views that we are going to navigate to. Of course any of these Views can be used as a root.
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct CroissantView: View {
+    var body: some View {
+        List {
+            
+        }
+        .navigationTitle("🥐")
+    }
+}
+```
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct PizzaView: View {
+    var body: some View {
+        List {
+            
+        }
+        .navigationTitle("🍕")
+    }
+}
+```
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct FruitView: View {
+
+    let title: String
+
+    var body: some View {
+        List {
+            
+        }
+        .navigationTitle(title)
+    }
+}
+```
+
+# Create a NavigationRouterSetup file
+
+With NavigationRouter you create your Destinations as enums and then navigate to them in a type-safe manner. Create an enum that adheres to the `RouterDestination` protocol.
+
+```
+enum Destination: RouterDestination {
+    
+}
+```
+
+Next add in a `defaultView` and all your other view destinations as `case`s.
+
+```
+enum Destionation: RouterDestination {
+    case defaultView
+    
+    case croissant
+    case pizza
+    case fruit(dependency: String)
+}
+```
