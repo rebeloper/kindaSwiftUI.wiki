@@ -94,7 +94,7 @@ enum Destination: RouterDestination {
 Next add in a `defaultView` and all your other view destinations as `case`s. We need the `defaultView` later on for modal navigation setup.
 
 ```
-enum Destionation: RouterDestination {
+enum Destination: RouterDestination {
     case defaultView
     
     case croissant
@@ -160,7 +160,7 @@ This is how your `NavigationRouterSetup` file should look like right now:
 import SwiftUI
 import kindaSwiftUI
 
-enum Destionation: RouterDestination {
+enum Destination: RouterDestination {
     case defaultView
     
     case croissant
@@ -197,6 +197,25 @@ enum Destionation: RouterDestination {
         case .fruit(let title):
             FruitView(title: title)
         }
+    }
+}
+```
+
+## Create a `RouterStack` for your `<Destination>` with a `root` that you choose.
+
+The easiest way to spin off a Navigation Router is to create a `RouterStack(root:)`.
+
+`RouterStack<Destination>(root: .croissant)`
+
+Your `ContentView` will now look like this:
+
+```
+import SwiftUI
+import kindaSwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        RouterStack<Destination>(root: .croissant)
     }
 }
 ```
