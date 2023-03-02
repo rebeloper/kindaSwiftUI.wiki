@@ -11,7 +11,7 @@ Here's a list of features Navigation Router has to offer:
 * Navigate to any view from any view
 * Supports Dependency Injection (move data between views easily)
 * Perfect for deep links
-* EASY 2 step setup 
+* Setup all your destinations in an enum 
 * Navigate with ONLY 1 line of code
 * Supports stack, .sheet and .fullScreenCover navigation
 * Create a flow for ANY type of navigation
