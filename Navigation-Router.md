@@ -30,7 +30,7 @@ Here's a list of features Navigation Router has to offer:
 ## Getting started
 First you want to do some setup so you can use the Navigation API effortlessly later on.
 
-# Create destination Views
+### Create destination Views
 
 First we want to create Views that we are going to navigate to. Of course any of these Views can be used as a root.
 
@@ -79,7 +79,7 @@ struct FruitView: View {
 }
 ```
 
-# Create a NavigationRouterSetup file
+### Create a NavigationRouterSetup file
 
 With NavigationRouter you create your Destinations as enums and then navigate to them in a type-safe manner. Create an enum that adheres to the `RouterDestination` protocol.
 
